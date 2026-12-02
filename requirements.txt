@@ -1,0 +1,28 @@
+# ============================================================
+# 运行环境：Python 3.11（Windows / Linux 均可，已在 Win11 + CUDA 环境验证）
+# 建议先单独安装 PyTorch，再执行：pip install -r requirements.txt
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+# ============================================================
+
+# ---- 检测框架 -------------------------------------------------
+# 说明：本项目基于 YOLOv10（清华 THU-MIG 版本，对应 ultralytics 8.1.34）。
+# 方式 A（推荐复现训练）：克隆官方源码并以开发者模式安装，然后注释掉下面这行
+#     git clone https://github.com/THU-MIG/yolov10.git
+#     pip install -e yolov10
+# 方式 B（只想跑推理/界面）：直接安装已内置 YOLOv10 的新版 ultralytics
+ultralytics>=8.3.0
+
+# ---- 图形界面 -------------------------------------------------
+PyQt5==5.15.9
+
+# ---- 基础依赖 -------------------------------------------------
+opencv-python==4.9.0.80
+numpy>=1.26,<2.0
+pandas>=2.0
+matplotlib>=3.7
+scipy>=1.11
+tqdm>=4.66
+
+# ---- 模型导出（可选，导出 ONNX 时才需要）---------------------
+onnx==1.14.0
+onnxruntime==1.15.1
